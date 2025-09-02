@@ -1,0 +1,32 @@
+from selenium import webdriver
+import time
+
+opts=webdriver.ChromeOptions()
+opts.add_experimental_option("detach", True)
+driver=webdriver.Chrome(opts)
+# driver.get("https://www.saucedemo.com/")
+# driver.maximize_window()
+# time.sleep(2)
+# driver.find_element("id","user-name").send_keys("standard_user")
+# driver.find_element('id','password').send_keys('secret_sauce')
+# driver.find_element("id","login-button").click()
+# time.sleep(3)
+# driver.find_element("id","react-burger-menu-btn").click()
+# time.sleep(2)
+# driver.find_element("id","logout_sidebar_link").click()
+
+# driver.get('https://testautomationpractice.blogspot.com/')
+# time.sleep(2)
+# driver.maximize_window()
+# driver.find_element('id','name').send_keys('Abhishek')
+# time.sleep(2)
+# driver.find_element('id','email').send_keys('abc@gmail.com')
+# time.sleep(2)
+# driver.find_element('id','phone').send_keys('9876543210')
+# time.sleep(2)
+# driver.find_element('id','textarea').send_keys('Delhi, Bengaluru, Hyderabad, Chennai, Pune -India')
+# time.sleep(2)
+# driver.find_element('id','male').click()
+# time.sleep(2)
+# driver.close()
+
