@@ -1,0 +1,234 @@
+#dunder/magic methods in python are special methods that have double underscores at the beginning and end of their names. They are also known as magic methods or special methods. These methods allow you to define the behavior of your objects for built-in operations, such as arithmetic operations, comparisons, and type conversions.
+__init_ : This method is called when an object is created. It is used to initialize the object's attributes.
+__str__ : This method is called when you use the str() function or print() function on an object. It should return a string representation of the object.
+__repr__ : This method is called when you use the repr() function on an object. It should return a string that is a valid Python expression that can be used to recreate the object.
+__add__ : This method is called when you use the + operator on two objects. It should return a new object that is the result of the addition.
+__sub__ : This method is called when you use the - operator on two objects. It should return a new object that is the result of the subtraction.
+__mul__ : This method is called when you use the * operator on two objects. It should return a new object that is the result of the multiplication.
+__truediv__ : This method is called when you use the / operator on two objects. It should return a new object that is the result of the division.
+__eq__ : This method is called when you use the == operator to compare two objects. It should return True if the objects are equal, and False otherwise.
+__lt__ : This method is called when you use the < operator to compare two objects. It should return True if the first object is less than the second object, and False otherwise.
+__gt__ : This method is called when you use the > operator to compare two objects. It should return True if the first object is greater than the second object, and False otherwise.
+__len__ : This method is called when you use the len() function on an object. It should return the length of the object.
+__getitem__ : This method is called when you use the indexing operator ([]) on an object. It should return the item at the specified index.
+__setitem__ : This method is called when you use the indexing operator ([]) to set an item in an object. It should set the item at the specified index to the specified value.
+__delitem__ : This method is called when you use the del statement to delete an item from an object. It should delete the item at the specified index.
+__contains__ : This method is called when you use the in operator to check if an item is in an object. It should return True if the item is in the object, and False otherwise
+# Example usage of dunder methods in a custom class
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+ #dir() function in python is a built-in function that returns a list of the attributes and methods of an object. It can be used to inspect the properties of an object, including its dunder methods.
+num=10
+print(dir(num))  # Output: ['__abs__', '__add__', '__and__', '__annotations__', '__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getnewargs__', '__gt__', '__hash__', '__index__', '__init__', '__init_subclass__', '__int__', '__invert__', '__le__', '__lt__', '__mod__', '__mul__', '__ne__',
+
+in command prompt
+    * pip list >> this give the list of all the installed packages
+    * pip -- version >> this give the list of all the installed packages
+
+
+
+07 October Synchronization >> Matching the speed of the webdriver to webapp
+* unconditional wait >> time.sleep(5) >> this will wait for 5 seconds no matter what
+It is static wait.Unnecessary wait is too much time consuming
+* Conditional wait >> implicit wait and explicit wait
+    * implicit wait >>  Conditions are defined internall this will wait for 10 seconds for the element to be present in the DOM
+        Syntax >> driver.implicitly_wait(10)
+        Whenever there is delay in loading of web-elelement
+        One implicit wait is sufficent for the whole program
+
+    * explicit wait >> Conditions will be given externally
+     WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.ID, 'element_id'))) >> this will wait for 10 seconds for the element to be present in the DOM
+    *Expected Conditions >> presence_of_element_located, visibility_of_element_located, element_to_be_clickable, text_to_be_present_in_element, title_contains, alert_is_present, frame_to_be_available_and_switch_to_it
+    * import statement for explicit wait >> from selenium.webdriver.support.ui import WebDriverWait
+    * import statement for expected conditions >> from selenium.webdriver.support import expected_conditions
+    wait_obj=WebDriverWait(driver, time in seconds)
+
+    ###########################################################################################
+    LISTBOXES/DROPDOWNS: If the tag name of the listbox is "select", then it is a "Standard listbox"
+    We have two types of listboxes:
+    *   single select listbox   :   If we can select only one element from the dropdown, then it is a single select listbox
+    *   multi select listbox    :   If we can select multiple elements from the dropdown, then it is a multi select listbox
+    We will handle single-select and multi-select listboxes in the same way
+We will have to create an object of the Select class
+    ###########################################################################################
+    Syntax to create an object of the Select class:
+    select_obj=Select(webelement_of_listbox_having_select_tag)
+    Import statement for Select class:
+from selenium.webdriver.support.select import Select
+    select_obj = Select(listbox_having_select_tag)
+to select the element from the dropdown:
+    * select_by_index(index) >> here we select the elements of dropdownby passing the index number and index starts from 0
+             SYNTAX: select_obj.select_by_index(2) >> this will select the 3rd element of the dropdown
+    * select_by_value(value) >> Here we select the elements of the dropdown by passing the value of the value attribute of the option tag
+             SYNTAX: select_obj.select_by_value("value") >> this will select the element
+    * select_by_visible_text(visible_text) >> Will visible_text is the text that is visible to the user in the dropdown
+   ################################################################################################
+   ALERTS: it is just a pop-up message that appears on the browser and it requires user to perform some action
+           Alerts are not inspectable
+           If it is inspectable, then it is not an alert
+           to handle alerts, we should switch the driver to the alert
+              Syntax to switch the driver to the alert:
+              alert_obj=driver.switch_to.alert
+              To handel the alerts, there are two attributes and one method
+              * Accept: to accept the alert, we use this attribute
+                  Syntax: alert_obj.accept()
+                * Dismiss: to dismiss the alert, we use this attribute
+                    Syntax: alert_obj.dismiss()
+           There are different types of alerts:
+              * Simple alert: If the alert is having only one option, then we call it as simple alert
+                            We should sswitch the driver to alert.
+                            to handel simple alert we can use either accept() or dismiss() method
+              * Confirmation alert: This ask for usser confirmation
+                                  It contains two options: OK and Cancel
+                                  We should switch the driver to alert
+                                  To handle confirmation alert, we can use either accept() or dismiss() method
+              * Prompt alert: Here user should enter the data to the alert
+                            We should switch the driver to alert
+                            To handle prompt alert, we can use either accept() or dismiss() method
+
+                            Syntax: alert_obj.send_keys("data to be entered")
+                                    alert_obj.accept()
+
+              *Authentication alert: To launch the aplication, we have to give the username and password
+                                        We cant inspect the popup and also we cant switch the driver to popup
+                                        So, we will give the username and password while laucing the application
+                                        Syntax: http://username:password@url
+                                        Example: http://admin:abc@URL
+              * File upload popup: To handle file upload popup, we have to use send_keys() method
+                                      We cant inspect the popup and also we cant switch the driver to popup
+                                      We have to inspect the file upload button and use send_keys() method to upload the file
+                                      Syntax: file_upload_button.send_keys("path of the file to be uploaded")
+                                      Example: file_upload_button.send_keys("C:\\Users\\Ramya\\Desktop\\file.txt")
+                                      Note: We have to give the absolute path of the file to be uploaded
+                                            We should use double backslash or single forward slash in the path of the file
+                                            We cant use single backslash in the path of the file
+             *push notification popup: The notification such as "Allow IRCTC to send you notifications" is called as push notification popup
+                                        We cant inspect the popup and also we cant switch the driver to popup
+                                      Example: In Chrome browser, we have to go to settings -> privacy and security -> site settings -> notifications -> dont allow sites to send notifications
+                                      Note: We have to disable the popup before launching the browser
+              ##########################################################
+              ACTIONCHAINS : The operation which are performed using mouse or keyboard are called as low level operations
+                                To perform low level operations in selenium, we gofor ActionChains chains
+                              To perform keyboard related operations, we have to import Keys class
+
+                              Syntax to create an object of the ActionChains class:
+                              ac_obj=ActionChains(driver)
+
+                              Mouse hovering: To perform mouse hovering operation, we use move_to_element() method
+                              Syntax: ac_obj.move_to_element(webelement).perform()
+                              Note: We should use perform() method to perform the action
+                              Right Click:ac_obj.context_click(webelement).perform()
+                              Double Click:ac_obj.double_click(webelement).perform()
+                              Drag and Drop:ac_obj.drag_and_drop(source_webelement, target_webelement).perform()
+                              Click and Hold:ac_obj.click_and_hold(webelement).perform()
+                              Scrolling operation: To scroll to specific element: ac_obj.scroll_to_element(webelement).perform()
+                                                 page down: ac_obj.send_keys(Keys.PAGE_DOWN).perform()
+                                                 page up: ac_obj.send_keys(Keys.PAGE_UP).perform()
+                                                 End of the page:  ac_obj.send_keys(Keys.END).perform()
+                                                 To start of the page: ac_obj.send_keys(Keys.HOME).perform()
+                              Keyboard related:ac_obj.send_keys("text to be entered").perform()
+                                            ac_obj.send_keys(Keys.ENTER).perform()
+                                            ac_obj.send_keys(Keys.TAB).perform()
+                                            ac_obj.send_keys(Keys.ESCAPE).perform()
+                                            ac_obj.key_down(Keys.CONTROL).send_keys('a').key_up(Keys.CONTROL).perform() >> to select all the text
+                                            ac_obj.key_down(Keys.CONTROL).send_keys('c').key_up(Keys.CONTROL).perform() >> to copy the selected text
+                                            ac_obj.key_down(Keys.CONTROL).send_keys('v').key_up(Keys.CONTROL).perform() >> to paste the copied text
+
+################################################
+'''
+WINDOW_HANDLING:
+
+
+
+handels=driver.window_handels         #List of handels [parent_handel, child_handel,...]
+
+
+
+
+################################################
+IFRAME      : It stands for in line frame
+               It is basically an application present inside another application is an iframe
+               We cannot handel elements present inside the frame
+               To handel the elements inside the frame, We will switch the driver to frame
+               Tag name of an iframe will always be "iframe"
+               Steps to handel iframe
+                *Locate the iframe
+                frame = driver.find_element("loc_name", "Loc_value")
+                *Switch the driver to the frame
+                driver.switch_to.frame(frame)
+                *perform the operation inside the frame
+                * once we are done we should switch back to parent
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'''
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
